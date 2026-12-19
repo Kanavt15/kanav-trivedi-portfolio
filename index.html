@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kanav Trivedi, Computer Engineering Undergraduate and AI/ML &amp; Full-Stack Developer based in Mumbai, India.">
+  <title>Kanav Trivedi | AI/ML &amp; Full-Stack Developer</title>
+  <script>
+    // Set the theme before first paint, even when opened directly from disk.
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('theme'); } catch {}
+    function setTheme(dark) {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }
+    setTheme(savedTheme ? savedTheme === 'dark' : systemTheme.matches);
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #eff0f3;
+      --surface: #fff;
+      --lift: #fafbfe;
+      --ink: #151619;
+      --muted: #585c66;
+      --line: #dfe1e6;
+      --edge: #fff;
+      --control: #f4f5f8;
+      --active: #eaeefe;
+      --accent: #325acd;
+      --shadow: 0 3px 5px -3px #1820380c, 0 12px 28px -16px #1925421a;
+      --react: #0585aa;
+      --node: #328541;
+      --mysql: #186b94;
+      --pg: #386189;
+      --mongo: #15824a;
+      --linkedin: #0a66c2;
+      --slab: #b8bfce;
+      --face: #f6f8ff;
+      --wire: #8995b4;
+      --sky: #d9e4f5;
+      --haze: #f7e1d4;
+      --horizon: #ffcf9f;
+      --sun: #fffce3;
+      --glow: #ffcf84;
+      --cloud: #fffbf4;
+      --distant: #aaa9b9;
+      --city: #788aa7;
+      --shore: #52688e;
+      --bridge: #253c62;
+      --sea: #819ec6;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b0c0f;
+      --surface: #17181c;
+      --lift: #1d1e23;
+      --ink: #f5f5f7;
+      --muted: #a9abb6;
+      --line: #303137;
+      --edge: rgb(255 255 255 / 4%);
+      --control: #22242a;
+      --active: #252f4a;
+      --accent: #a3bbff;
+      --shadow: 0 5px 16px -5px #0004;
+      --react: #60dbfb;
+      --node: #82d56d;
+      --mysql: #7bc3f9;
+      --pg: #92bde9;
+      --mongo: #5dc982;
+      --linkedin: #69b3ff;
+      --slab: #292c39;
+      --face: #4b5061;
+      --wire: #646c89;
+      --sky: #202a48;
+      --haze: #4f639b;
+      --horizon: #de9f9a;
+      --sun: #fff9ed;
+      --glow: #acbbff;
+      --cloud: #adbae8;
+      --distant: #626d99;
+      --city: #344772;
+      --shore: #1f3155;
+      --bridge: #0a182f;
+      --sea: #28527a;
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, p, ul { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(1.25rem, 4vh, 4rem) 4vw;
+      font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      --gap: clamp(.75rem, 1.4vw, 1.15rem);
+      --pad: clamp(1.4rem, 2.5vw, 2.125rem);
+      --radius: 1.125rem;
+      display: grid;
+      width: min(100%, 72rem);
+      min-width: 0;
+      gap: var(--gap);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "profile profile profile profile profile profile profile city city city city city"
+        "skills skills skills skills skills skills work work work work work work"
+        "contact contact contact contact contact contact contact social social social social social";
+    }
+    .tile {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: inset 0 1px var(--edge), var(--shadow);
+    }
+    h1, h2, .title {
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -.036em;
+    }
+    h2 { font-size: clamp(1.2rem, 1.9vw, 1.5rem); }
+    svg { display: block; flex: none; }
+    button, a {
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a { text-decoration: none; }
+    button { background: none; border: 0; padding: 0; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .profile {
+      grid-area: profile;
+      display: grid;
+      align-content: center;
+      padding: var(--pad);
+      background: linear-gradient(118deg, var(--surface) 50%, var(--lift));
+    }
+    .portrait {
+      width: clamp(4.15rem, 6vw, 5rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #d3d9eb;
+      box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line);
+    }
+    h1 {
+      margin: .42em 0 .22em;
+      font-size: clamp(2.8rem, 4.85vw, 4.25rem);
+      letter-spacing: -.052em;
+    }
+    .role {
+      font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+      letter-spacing: -.025em;
+      font-weight: 500;
+      line-height: 1.34;
+    }
+    .intro {
+      max-width: 46ch;
+      margin-top: 1rem;
+      color: var(--muted);
+      text-wrap: pretty;
+      font-size: 1.125rem;
+      line-height: 1.55;
+    }
+    .socials { grid-area: social; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .social {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1.25rem clamp(1rem, 1.65vw, 1.5rem);
+      font-weight: 550;
+      font-size: 1.125rem;
+      letter-spacing: -.018em;
+    }
+    .social svg:first-child { width: 2.15rem; }
+    .linkedin { color: var(--linkedin); }
+    .external {
+      margin-left: auto;
+      width: 1.12rem;
+      color: var(--muted);
+    }
+    .city {
+      grid-area: city;
+      position: relative;
+      min-height: 12rem;
+      overflow: hidden;
+      padding: var(--pad);
+      background: linear-gradient(var(--lift), var(--sky) 70%);
+    }
+    .location, .clock { position: relative; }
+    .location {
+      display: flex;
+      gap: .4rem;
+      align-items: center;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+    }
+    .location svg { width: 1.1em; }
+    .clock { font-size: 1.075rem; font-variant-numeric: tabular-nums; margin-top: .2rem; }
+    .panorama {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 74%;
+      mask-image: linear-gradient(transparent, #000 30%);
+    }
+    .stars, .windows { opacity: 0; }
+    [data-theme="dark"] :is(.stars, .windows) { opacity: 1; }
+    [data-theme="dark"] .birds { opacity: 0; }
+
+    .stack { grid-area: skills; padding: var(--pad); position: relative; z-index: 2; }
+    .skills, .database-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+      list-style: none;
+      padding: 0;
+    }
+    .skills { position: relative; margin-top: 1.4rem; }
+    .skill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .65rem;
+      width: 100%;
+      font-size: clamp(1rem, 1.45vw, 1.125rem);
+      font-weight: 550;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+      border-radius: .75rem;
+    }
+    .skill svg {
+      box-sizing: content-box;
+      width: clamp(2.75rem, 4.2vw, 3.35rem);
+      height: auto;
+      padding: .9rem;
+      color: var(--brand);
+      background: var(--control);
+      border-radius: 1rem;
+    }
+    .skill:is([aria-pressed="true"], [aria-expanded="true"]) { color: var(--accent); }
+    .skill:is([aria-pressed="true"], [aria-expanded="true"]) svg {
+      background: var(--active);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .database-toggle span { display: inline-flex; align-items: center; gap: .4em; }
+    .database-toggle span::after {
+      content: "";
+      width: .36em;
+      height: .36em;
+      border: solid currentColor;
+      border-width: 1.5px 1.5px 0 0;
+      transform: translateY(.1em) rotate(-45deg);
+    }
+    .database-toggle[aria-expanded="true"] span::after {
+      transform: translateY(-.08em) rotate(135deg);
+    }
+    #database-panel {
+      position: absolute;
+      z-index: 1;
+      bottom: 100%;
+      right: 0;
+      width: 100%;
+      padding-bottom: .7rem;
+    }
+    #database-panel.below {
+      bottom: auto;
+      top: 100%;
+      padding: .7rem 0 0;
+    }
+    .database-list {
+      padding: 1.1rem .65rem;
+      background: var(--lift);
+      border: 1px solid var(--line);
+      border-radius: .95rem;
+      box-shadow: 0 9px 28px #0002, inset 0 1px var(--edge);
+    }
+    .database-list .skill { font-size: 1rem; }
+    .database-list svg { width: 2.65rem; padding: .6rem; }
+    .detail {
+      color: var(--muted);
+      margin-top: 1.3rem;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .work {
+      grid-area: work;
+      display: grid;
+      align-content: space-between;
+      gap: 2rem;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: var(--pad);
+    }
+    .work::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, var(--wire) .8px, transparent 1px) center / 16px 16px;
+      opacity: .32;
+      mask-image: linear-gradient(90deg, transparent 34%, black);
+      z-index: -2;
+    }
+    .work-copy { max-width: 60%; }
+    .title {
+      font-size: clamp(1.6rem, 2.35vw, 2rem);
+      text-wrap: pretty;
+    }
+    .company {
+      font-size: 1.1rem;
+      margin-top: .55rem;
+      color: var(--muted);
+      letter-spacing: -.012em;
+    }
+    .layers {
+      width: 44%;
+      position: absolute;
+      right: 1%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: -1;
+    }
+
+    .contact {
+      grid-area: contact;
+      display: flex;
+      align-items: center;
+      padding: 1.55rem var(--pad);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .actions { display: flex; align-items: center; gap: .6rem; margin-left: auto; position: relative; }
+    .email, .copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      min-height: 2.9rem;
+      border-radius: .7rem;
+      font-weight: 500;
+      letter-spacing: -.012em;
+    }
+    .email { padding: .65rem 1.125rem; background: var(--ink); color: var(--surface); }
+    .copy { width: 2.9rem; flex: none; background: var(--control); }
+    .email svg, .copy svg { width: 1.18rem; }
+    .copy-status:not(:empty) {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + .55rem);
+      padding: .4rem .65rem;
+      font-size: .84rem;
+      border-radius: .45rem;
+      background: var(--ink);
+      color: var(--surface);
+      z-index: 1;
+    }
+    .theme {
+      grid-area: city;
+      z-index: 1;
+      justify-self: end;
+      align-self: start;
+      margin: var(--pad);
+      border-radius: 2rem;
+    }
+    .switch {
+      display: flex;
+      position: relative;
+      padding: .25rem;
+      gap: .4rem;
+      border-radius: 2rem;
+      background: var(--control);
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .switch::before {
+      content: "";
+      position: absolute;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--surface);
+      box-shadow: 0 1px 5px #0002;
+      border-radius: 50%;
+    }
+    [data-theme="dark"] .switch::before { transform: translateX(2.65rem); background: #41444f; }
+    .switch svg { width: 2.25rem; padding: .48rem; z-index: 1; }
+    .moon, [data-theme="dark"] .sun { color: var(--muted); }
+    [data-theme="dark"] .moon { color: var(--ink); }
+
+    @media (hover: hover) and (pointer: fine) {
+      .social:hover { background: var(--lift); border-color: var(--wire); }
+      .social:hover .external { color: var(--ink); }
+      .theme:hover .switch, .copy:hover, .skill:hover svg { background: var(--active); }
+      .email:hover { background: var(--accent); }
+    }
+    @media (max-width: 65rem) {
+      main { --pad: 1.35rem; }
+      .social { padding-inline: .9rem; gap: .55rem; font-size: 1rem; }
+      .social svg:first-child { width: 1.85rem; }
+      .work-copy { max-width: 62%; }
+      .title { font-size: 1.5rem; }
+      .contact { padding: 1.2rem var(--pad); gap: .7rem; }
+      .email { padding-inline: .7rem; }
+      .database-list { padding-inline: .35rem; gap: .2rem; }
+      .database-list .skill { font-size: .925rem; }
+    }
+    @media (max-width: 56rem) {
+      body { padding: 1rem; }
+      main { --pad: 1.2rem; }
+      h1 { margin-top: .35em; }
+      .intro, .company { font-size: 1rem; }
+      .role { font-size: 1.125rem; }
+      .location { font-size: 1.075rem; }
+      .clock { font-size: 1rem; }
+      .skills { gap: .4rem; }
+      .skill { font-size: .95rem; }
+      .skill svg { width: 2.65rem; padding: .75rem; }
+      .database-list svg { width: 2.45rem; padding: .55rem; }
+      .detail { font-size: .965rem; }
+      .title { font-size: 1.35rem; }
+      .external { width: .95rem; }
+      .contact { padding-block: 1rem; }
+      .email { font-size: .94rem; }
+    }
+    @media (min-width: 42rem) and (max-width: 50rem) {
+      main { --pad: 1.1rem; }
+      .theme { margin: .85rem; }
+      .switch { gap: .15rem; }
+      [data-theme="dark"] .switch::before { transform: translateX(2.4rem); }
+      .location { font-size: 1rem; gap: .25rem; }
+      .role { font-size: 1.085rem; }
+      .portrait { width: 3.8rem; }
+      .social { padding: .8rem; justify-content: center; }
+      .social svg:first-child { width: 1.6rem; }
+      .external { display: none; }
+      .email { font-size: .9rem; }
+      .contact h2 { font-size: 1.08rem; }
+      .actions { gap: .4rem; }
+      .company { font-size: .94rem; }
+      .title { font-size: 1.28rem; }
+      .work-copy { max-width: 65%; }
+      .layers { width: 39%; right: 0; }
+      .skill { font-size: 1rem; }
+    }
+    @media (min-width: 42rem) and (max-width: 44rem) {
+      .contact { gap: .4rem; padding-inline: .85rem; }
+      .actions { gap: .3rem; }
+      .email { padding-inline: .5rem; }
+    }
+    @media (max-width: 41.99rem) {
+      main {
+        --radius: 1rem;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-areas: "profile profile" "city social" "skills skills" "work work" "contact contact";
+      }
+      .theme { grid-area: profile; margin-top: calc(var(--pad) + .6rem); }
+      .portrait { width: 3.85rem; }
+      h1 { font-size: clamp(2.25rem, 8.5vw, 2.8rem); margin-top: .5em; }
+      .role { font-size: 1.08rem; }
+      .city { min-height: 12rem; padding: 1rem; }
+      .panorama { height: 64%; }
+      .socials { grid-template-columns: 1fr; }
+      .social { padding: 1rem; }
+      .work { min-height: 12rem; }
+      .layers { max-width: 12.5rem; }
+      .contact { padding-block: var(--pad); }
+      .skill svg { width: 2.8rem; }
+      .database-list svg { width: 2.55rem; }
+    }
+    @media (max-width: 30rem) {
+      body { padding: .75rem; }
+      main { --pad: 1.1rem; --gap: .625rem; }
+      .contact { display: block; }
+      .actions { margin-top: 1rem; }
+      .email { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      .location { font-size: 1rem; }
+      .city { padding: .9rem; }
+      .social { padding: .75rem; gap: .45rem; }
+      .skill { font-size: 1rem; }
+      .database-list .skill { font-size: .875rem; }
+      .company { font-size: .945rem; }
+      .layers { right: 0; width: 40%; }
+    }
+    @media (max-width: 23rem) {
+      main { --pad: .875rem; }
+      .social { justify-content: center; padding-inline: .3rem; }
+      .external { display: none; }
+      .role, .social, .location, .clock { font-size: .96rem; }
+      .intro { font-size: .98rem; }
+      .skill { font-size: .875rem; }
+      .skill svg { width: 2.4rem; padding: .6rem; }
+      .database-list .skill { font-size: .8rem; }
+      .database-list svg { padding: .45rem; }
+      .skills { gap: .2rem; }
+      .database-toggle span { gap: .2rem; }
+      .work-copy { max-width: 63%; }
+      .detail { font-size: .93rem; }
+      .email { font-size: .87rem; padding-inline: .3rem; }
+    }
+    @media (min-width: 56.01rem) and (max-height: 50rem) {
+      main { --pad: 1.5rem; }
+      body { padding-block: 1.2rem; }
+      h1 { font-size: 3.45rem; margin-top: .32em; }
+      .portrait { width: 4rem; }
+      .intro { margin-top: .8rem; }
+      .contact { padding-block: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes appear {
+        from { opacity: 0; translate: 0 9px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+      .tile { animation: appear .48s cubic-bezier(.2,.7,.25,1) backwards; }
+      .stack, .work { animation-delay: .07s; }
+      .contact, .social { animation-delay: .13s; }
+      .database-list { animation: appear .18s ease-out; }
+      body, .tile, .switch, .switch::before, a, button, svg, .panorama *, .layers *, .portrait stop {
+        transition: transform .26s cubic-bezier(.2,.75,.3,1), color .28s, fill .32s, stroke .32s,
+                    stop-color .32s, background-color .28s, opacity .25s, border-color .28s, box-shadow .28s;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .social:hover, .skill:hover svg { transform: translateY(-3px); }
+        .social:hover .external { transform: translate(2px,-2px); }
+        .work:hover .top-layer { transform: translateY(-8px); }
+        .work:hover .base-layer { transform: translateY(6px); }
+        .email:hover svg { transform: rotate(-9deg); }
+        .copy:hover svg { transform: scale(1.1); }
+        .skill:active svg, .copy:active, .email:active { transform: scale(.96); }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="name">
+    <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <span class="switch">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.3"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 14.1A9.1 9.1 0 0 1 9.9 3.2a9.1 9.1 0 1 0 10.9 10.9Z"/>
+        </svg>
+      </span>
+    </button>
+
+    <header class="tile profile">
+      <!-- To use a photo, replace this SVG with a square img using class="portrait". -->
+      <svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="Illustrated profile placeholder">
+        <defs>
+          <linearGradient id="portrait-bg" x2=".5" y2="1">
+            <stop stop-color="#e6e8ee"/><stop offset="1" stop-color="#b1bbd2"/>
+          </linearGradient>
+          <linearGradient id="skin" x2=".25" y2="1">
+            <stop stop-color="#ffd2a8"/><stop offset="1" stop-color="#eea275"/>
+          </linearGradient>
+          <linearGradient id="hoodie" x2=".1" y2="1">
+            <stop stop-color="#434368"/><stop offset="1" stop-color="#242643"/>
+          </linearGradient>
+        </defs>
+        <circle cx="80" cy="80" r="80" fill="url(#portrait-bg)"/>
+        <path fill="#191a30" d="M18 160q2-27 23-33-8-18 21-21l41 1q25 6 17 21 19 5 23 32"/>
+        <path fill="url(#hoodie)" d="M22 160q1-22 22-31l19-8h33l23 8q18 6 20 31"/>
+        <path fill="#e49567" stroke="#4b2930" stroke-width="2" d="M64 94h33l2 25q-5 10-18 15-14-3-21-14Z"/>
+        <path fill="#ba624e" d="M64 101h31l2 9q-13 14-34 7Z"/>
+        <path fill="#16172c" d="M46 85Q26 61 38 42q-6 1-10-5 10 1 16-11 7-12 20-10-4-2-4-7 6 5 19 2 24-5 29 12 23 5 15 35l-9 29Z"/>
+        <g fill="url(#skin)" stroke="#482a30" stroke-width="2">
+          <path d="M51 69q-14-11-14 4 2 17 17 14M111 69q14-11 13 4-2 17-15 14"/>
+          <path d="M48 49q5-23 35-22 31 0 31 28l-2 26q-1 15-16 25-15 10-27 2-18-10-19-26Z"/>
+        </g>
+        <path fill="#cf7356" d="M42 72q5-4 7 9l-4-2Zm77 0q-5-4-7 9l4-2Z"/>
+        <path fill="#cf785c" opacity=".55" d="M49 65q10-2 15-12 19 5 36-9 1 9 13 14l-4-23-46-2-16 14Z"/>
+        <path fill="#19192e" d="m43 58 7 15 3-15q8-3 12-11 21 5 36-10 1 10 9 16l3 19 6-16-4-20-19-14-40 3-15 18Z"/>
+        <path fill="#32324e" d="M39 40Q55 17 68 22q-4-3-4-6 9 2 19-1 14-2 21 9-15-7-23-1 7-1 11 1-13 0-22 8-14 10-31 8Zm13 3q18 1 27-7 10-9 23-7-11 2-20 10-12 8-30 4Zm55-15q15 2 11 21-1-10-11-21Z"/>
+        <g stroke="#302030" stroke-linecap="round" fill="none">
+          <path stroke-width="3.8" d="M57 62q7-5 15-2m20-1q7-3 13 2"/>
+          <path stroke="#b45f48" stroke-width="1.8" d="m82 75 2 8-4 1"/>
+          <path fill="#fff4ee" stroke-width="2" d="M72 91q9 3 19-1-9 12-19 1Z"/>
+        </g>
+        <path stroke="#d67b60" stroke-width="4" stroke-linecap="round" opacity=".65" d="M58 84h6m35-1h5"/>
+        <g fill="#281c2a">
+          <ellipse cx="66" cy="73" rx="3" ry="4.4"/>
+          <ellipse cx="98" cy="72" rx="3" ry="4.4"/>
+        </g>
+        <g fill="white">
+          <circle cx="67" cy="71.5" r="1"/><circle cx="99" cy="70.5" r="1"/>
+        </g>
+        <g fill="none" stroke="#212033" stroke-width="2.8">
+          <rect x="52" y="65" width="25" height="17" rx="7"/>
+          <rect x="87" y="64" width="24" height="17" rx="7"/>
+          <path d="M77 70q5-3 10 0m-40-2 5 2m59-1 5-3"/>
+        </g>
+        <path fill="url(#hoodie)" stroke="#191a30" stroke-linejoin="round" stroke-width="2" d="M63 110q-23-1-20 17 4 9 19 15l18 1 21-4q23-6 17-21-3-7-20-8v6q-5 10-17 15-13-4-19-15Z"/>
+        <path fill="#1c1e37" d="M49 116q16 2 30 15l3 9q-13-14-33-24Zm34 17q12-14 29-16-14 8-29 19Z"/>
+        <path fill="none" stroke="#ada9dd" stroke-width="2.4" stroke-linecap="round" d="m65 139 1 20m30-21-1 22"/>
+      </svg>
+      <h1 id="name">Kanav Trivedi</h1>
+      <p class="role">Computer Engineering Undergraduate<br>AI/ML &amp; Full-Stack Developer</p>
+      <p class="intro">I’m pursuing Honors in Artificial Intelligence and Machine Learning.</p>
+    </header>
+
+    <section class="tile city" aria-label="Location and local time">
+      <svg class="panorama" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2=".08" y2="1">
+            <stop stop-color="var(--sky)"/>
+            <stop offset=".55" stop-color="var(--haze)"/>
+            <stop offset=".92" stop-color="var(--horizon)"/>
+          </linearGradient>
+          <radialGradient id="glow">
+            <stop stop-color="var(--glow)" stop-opacity=".95"/>
+            <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="var(--haze)"/>
+            <stop offset="1" stop-color="var(--sea)"/>
+          </linearGradient>
+          <linearGradient id="shine">
+            <stop stop-color="var(--city)" stop-opacity="0"/>
+            <stop offset=".5" stop-color="var(--sun)" stop-opacity=".86"/>
+            <stop offset="1" stop-color="var(--city)" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="lights" width="9" height="13" patternUnits="userSpaceOnUse">
+            <path stroke="#ffdfb2" d="M0 2h2m2 3h2M0 9h1m3 0h2"/>
+          </pattern>
+          <path id="blocks" d="M0 155v-24h5v-6h8v6h4v-24h4v-5h6v5h4v29h5v-17h9v8h6V96h3v-5h4v5h5v28h4v-12h10v25h4v-17h13v-8h6v-6h5v6h4v15h4v-7h11v14h6v-7h5v-9h12v16h8v-24h9v5h3v23h4v-12h14v29Z"/>
+          <path id="towers" d="M0 158V98h11V87h4v-4h5v4h2v29h8V72h4v-4h3V55h1v13h6v4h3v48h5v-16h6v-6h5v6h4v32h8v-24h12v11h4V87h3v-4h8v4h4v49h9v-34h5V92h2v-4h5v4h4v10h2v24h8v-10h10v19h4V91h4v-6h1V73h2v12h4v6h4v32h7v-19h4V87h3v-5h5v5h3v17h3v35h4v-17h12v13h8v-31h4v-5h5v5h4v35h6v-17h5v-8h5v8h3v15h9v-10h10v7h4v-25h11v30h9v-4h5v-12h8v18h9v-11h7v6h4v-17h10v21h6v-5h10v23Z"/>
+          <g id="span">
+            <!-- Cable fans and the split legs of each concrete pylon. -->
+            <g fill="none" stroke="currentColor" stroke-width=".85">
+              <path id="fan" d="M0 5-138 112M0 7-128 112M0 9-118 112M0 11-108 112M0 13-98 112M0 15-88 112M0 17-78 112M0 19-68 112M0 21-58 112M0 23-48 112M0 25-38 112M0 27-28 112M0 29-18 112"/>
+              <use href="#fan" transform="scale(-1 1)"/>
+            </g>
+            <path fill="currentColor" fill-rule="evenodd" d="M-2 0H2L4 38 12 113 8 126H-8L-12 113-4 38ZM0 37-6 110H6Z"/>
+            <path fill="var(--city)" d="M-2 0H0L-2 38-10 112H-12L-4 38Z"/>
+            <path fill="currentColor" d="M-10 121H10V125H12V130H-12V125H-10Z"/>
+          </g>
+          <path id="pier" d="M-6 0H6V3L3 6V18H-3V6L-6 3Z"/>
+          <path id="bird" d="M-8-2Q-3-3 0 1 2-4 8-4 3-2 0 4-3 0-8-2"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h800v160H0z"/>
+        <ellipse cx="393" cy="110" rx="200" ry="117" fill="url(#glow)"/>
+        <circle cx="393" cy="112" r="32" fill="var(--sun)"/>
+        <g fill="var(--cloud)" opacity=".55">
+          <path d="M0 50Q24 54 40 51T88 54Q112 53 127 56L208 62Q89 58 0 63ZM0 66 114 65 0 69ZM180 71Q220 68 254 71L327 75 155 73Z"/>
+          <path d="M800 65Q763 70 749 68T700 74Q655 71 641 77L552 83 800 80ZM800 85 667 88 800 90ZM313 45 372 45 412 48 332 47Z"/>
+          <path d="M64 29Q116 25 138 31L179 34 123 34ZM264 100Q289 98 320 100L378 103 267 102ZM422 92 506 86 543 88 476 92Z"/>
+        </g>
+        <g fill="var(--bridge)" class="birds">
+          <use href="#bird" transform="translate(265 54) rotate(-8) scale(.95)"/>
+          <use href="#bird" transform="translate(239 43) rotate(14) scale(.7)"/>
+          <use href="#bird" transform="translate(295 39) rotate(-9) scale(.57)"/>
+          <use href="#bird" transform="translate(318 63) rotate(-12) scale(.46)"/>
+        </g>
+        <g class="stars" fill="#fff8fc">
+          <circle cx="54" cy="30" r="1"/><circle cx="112" cy="61" r="1.3"/>
+          <circle cx="159" cy="22" r="1.1"/><circle cx="203" cy="50" r="1"/>
+          <circle cx="260" cy="19" r="1.2"/><circle cx="292" cy="59" r=".8"/>
+          <circle cx="375" cy="29" r="1.1"/><circle cx="413" cy="62" r="1.2"/>
+          <circle cx="502" cy="32" r=".9"/><circle cx="575" cy="53" r="1"/>
+          <circle cx="595" cy="17" r="1.3"/><circle cx="715" cy="38" r=".9"/>
+          <path d="m225 22 1 4 4 1-4 1-1 4-1-4-4-1 4-1Zm233 14 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+        </g>
+        <g fill="var(--distant)" opacity=".75">
+          <use href="#blocks" transform="translate(12 -18) scale(1.05 1.12)"/>
+          <use href="#blocks" x="187"/>
+          <use href="#blocks" transform="translate(322 78) scale(.91 .5)"/>
+          <use href="#blocks" transform="translate(465 45) scale(1 .72)"/>
+          <use href="#blocks" x="633"/>
+        </g>
+        <g fill="var(--city)">
+          <use href="#towers"/>
+          <use href="#towers" transform="translate(820 17) scale(-.96 .9)"/>
+          <use href="#blocks" transform="translate(438 102) scale(.9 .35)"/>
+        </g>
+        <g fill="url(#lights)" class="windows">
+          <use href="#towers"/>
+          <use href="#towers" transform="translate(820 17) scale(-.96 .9)"/>
+        </g>
+        <path fill="var(--shore)" d="M0 158v-44h7v4h6v12h6v-8h11v16h10v-7h12v-7h13v10h8v-17h8v22h13v-4h10v6h21v-9h13v-5h5v13h5v-5h13v7h13v-12h13v8h9v-4h5v10h9v-7h11v-5h3v10h5v-2h12v5h17v-4h9v7h7v-5h9v2h14v3h7v-4h11v3h11v2h23v2h24v-1h29v2h61v-2h29v-3h27v-6h9v4h23v-5h12v8h18v-4h18v-6h13v4h26v-9h14v10h8v-4h11v-6h10v4h12v5h11v-15h8v-3h6v17h17v-5h12v-7h12v-8h8v9h14v-11h20v39Z"/>
+        <path fill="url(#water)" d="M0 155h800v45H0z"/>
+        <path fill="url(#shine)" d="M239 155h300v45H239z"/>
+        <g fill="var(--bridge)">
+          <use href="#pier" transform="translate(314 149) scale(.45 .48)"/>
+          <use href="#pier" transform="translate(337 148) scale(.5 .56)"/>
+          <use href="#pier" transform="translate(364 147) scale(.56 .64)"/>
+          <use href="#pier" transform="translate(397 146) scale(.66 .73)"/>
+          <use href="#pier" transform="translate(437 144) scale(.78 .89)"/>
+          <use href="#pier" transform="translate(555 140) scale(.9 1.21)"/>
+          <use href="#pier" transform="translate(601 138) scale(1 1.36)"/>
+          <use href="#pier" transform="translate(735 133) scale(1.2 1.8)"/>
+        </g>
+        <g color="var(--bridge)">
+          <use href="#span" transform="translate(496 58) scale(.57 .76) skewY(-1.9)"/>
+          <use href="#span" transform="translate(659 22) scale(.93 1.02) skewY(-2.2)"/>
+        </g>
+        <path fill="var(--bridge)" d="m255 150 545-24v8l-545 18Z"/>
+        <path fill="none" stroke="var(--bridge)" stroke-width="1" d="m250 149 550-25"/>
+        <g fill="var(--shore)" opacity=".52">
+          <path d="M0 156h281l-69 3 57 1-129 2 30 2-170 5Zm800 0H687l79 3-31 2 65 3Z"/>
+          <path d="m633 166 52-1-25 3 17 1-42 2 29 1-21 2 32 1-29 2 18 2-9 5-1-6-8-3 4-3-16-1 18-3ZM474 159h47l-31 2 22 2-26 1 16 2-11 4 3-3-14-4 9-2Z"/>
+        </g>
+        <g fill="none" stroke="var(--sun)" stroke-linecap="round">
+          <path stroke-width="1.8" d="M356 156h64m-43 3h34m-50 3h36m6 0h15m-45 3h34m-15 4h20m-55 2h28m6 3h13m-29 4h17m-6 6h23m-38 6h17"/>
+          <path opacity=".65" d="M184 167h43m56-5h18m7 3h25m-92 7h43m-72 11h51m39-2h27m-4-5h35m53-10h34m10 4h15m-51 6h25m-10 13h57m-25-7h30m16-10h21m18 3h49m-1 14h35m53-16h25m-41 9h32m18 8h77M33 171h49"/>
+        </g>
+        <path d="M0 176h87m-87 7h52m130 4h57m-36 7h104m-56-17h56m-21-8h21m11 22h41m65-19h33m-11 8h23m-6 15h80m-30-10h58m-46-18h32m4 13h65m-32-10h24m-20 25h51m37-7h53m-26-13h54m-12-6h46" fill="none" stroke="var(--shore)" stroke-width="1.5" opacity=".46"/>
+      </svg>
+      <p class="location">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1 1 16 0Z"/>
+          <circle cx="12" cy="10" r="2.8"/>
+        </svg>
+        Mumbai, India
+      </p>
+      <p class="clock"><time id="local-time"></time> IST</p>
+    </section>
+
+    <section class="tile stack" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <ul class="skills">
+        <li>
+          <button class="skill" type="button" style="--brand:var(--react)" aria-pressed="false" aria-controls="detail" data-detail="React for interactive interfaces.">
+            <svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+              <circle r="2" fill="currentColor" stroke="none"/>
+              <ellipse rx="11" ry="4.3"/>
+              <ellipse rx="11" ry="4.3" transform="rotate(60)"/>
+              <ellipse rx="11" ry="4.3" transform="rotate(120)"/>
+            </svg>
+            React
+          </button>
+        </li>
+        <li>
+          <button class="skill" type="button" style="--brand:var(--node)" aria-pressed="false" aria-controls="detail" data-detail="Node.js for server-side JavaScript.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="m12 1 9.6 5.5v11L12 23l-3.1-1.8M6 19.5l-3.6-2v-11L12 1"/>
+              <path d="M8.5 8.6v9q0 3-2.5 1.9M17.7 10.6c-.4-2.9-6.3-2.9-6.3 0 0 2.5 6.6.9 6.6 3.7 0 2.9-6.5 2.9-6.8-.2"/>
+            </svg>
+            Node.js
+          </button>
+        </li>
+        <li class="database-group">
+          <button type="button" class="skill database-toggle" style="--brand:var(--accent)" aria-expanded="false" aria-controls="database-panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/>
+              <path d="M3.5 5.5v13a8.5 3.5 0 0 0 17 0v-13M3.5 12a8.5 3.5 0 0 0 17 0"/>
+            </svg>
+            <span>Databases</span>
+          </button>
+          <div id="database-panel" hidden>
+            <ul class="database-list" aria-label="Database technologies">
+              <li>
+                <button class="skill" type="button" style="--brand:var(--mysql)" aria-pressed="false" aria-controls="detail" data-detail="MySQL for relational data.">
+                  <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M35 29c-3-3-6-4-10-4-2-2-3-5-4-8 0 3 0 6-2 8-1-2-1-5-1-8-3-1-5-3-6-6C7 10 3 7 3 5c0-2 3-1 6 0 9-2 20 5 22 15l6 5-5-1 4 6Z"/>
+                    <path d="M25 25c2 4 6 8 12 10M14 9h.6M21 7l4-1-1 3"/>
+                  </svg>
+                  MySQL
+                </button>
+              </li>
+              <li>
+                <button class="skill" type="button" style="--brand:var(--pg)" aria-pressed="false" aria-controls="detail" data-detail="PostgreSQL for complex queries.">
+                  <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor" stroke="var(--surface)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 5C7 0 1 6 3 16c1 6 4 14 8 14l5-6 2 1-2 3c-2 2-6 2-5 3 2 2 6 1 8-1l1 5c1 5 7 3 8-1l.6-6c5 2 11-2 8-2l-5-1C42 5 36 0 20 5Z"/>
+                    <path d="M11 29c2-3 5-5 4-8-2-9 3-17 9-17 5 0 8 5 8 10-5-1-6 1-5 5l1 4c1 2-2 3-1 5m5-14c-1 3 2 8-4 10m-13-9c7-2 7 4 4 9-2 4-4-1-4-3m4 3c3-2 3 1 2 3l-1 5" fill="none"/>
+                    <path d="M18 17h1m10-1h1" stroke-width="2"/>
+                  </svg>
+                  PostgreSQL
+                </button>
+              </li>
+              <li>
+                <button class="skill" type="button" style="--brand:var(--mongo)" aria-pressed="false" aria-controls="detail" data-detail="MongoDB for document storage.">
+                  <svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+                    <path d="M20 0C18 6 10 9 10 20c0 8 5 13 9 15l1 5h1l.6-5C30 30 32 20 27 11c-2-4-6-7-7-11Z"/>
+                    <path d="M20 5v30l-1 1-1-14Z" fill="white" opacity=".55"/>
+                    <path d="M20 3v32c9-6 11-16 6-24Z" fill="#033821" opacity=".25"/>
+                  </svg>
+                  MongoDB
+                </button>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <p class="detail" id="detail" aria-live="polite">Frontend, backend and databases</p>
+    </section>
+
+    <section class="tile work" aria-labelledby="work-title">
+      <h2 id="work-title">Experience</h2>
+      <div class="work-copy">
+        <p class="title">Machine Learning Intern</p>
+        <p class="company">Claidroid Technologies</p>
+      </div>
+      <svg class="layers" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="chip" x2=".35" y2="1">
+            <stop stop-color="var(--face)"/><stop offset="1" stop-color="var(--slab)"/>
+          </linearGradient>
+          <linearGradient id="core" x2="1" y2=".4">
+            <stop stop-color="#4a60e3"/><stop offset=".58" stop-color="#869dff"/><stop offset="1" stop-color="#3151de"/>
+          </linearGradient>
+          <path id="plate" d="M29 117 111 72Q120 67 129 72L211 117Q217 121 211 125L129 170Q120 175 111 170L29 125Q23 121 29 117Z"/>
+          <path id="side" d="M26 121v10q0 3 4 5l81 45q9 5 18 0l81-45q4-2 4-5v-10L120 168Z"/>
+          <pattern id="circuit" width="24" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 0 24 14M0 14 24 0" stroke="var(--wire)" stroke-width=".7"/>
+            <circle cx="12" cy="7" r="1.5" fill="var(--wire)"/>
+          </pattern>
+        </defs>
+        <g class="base-layer">
+          <use href="#side" y="26" fill="var(--slab)" stroke="var(--wire)"/>
+          <use href="#plate" y="26" fill="url(#chip)" stroke="var(--wire)"/>
+        </g>
+        <use href="#side" fill="#384dd1"/>
+        <use href="#plate" fill="url(#core)" stroke="#bcc9ff"/>
+        <path stroke="#e1e9ff" stroke-linecap="round" stroke-width="3" d="M43 138h.1m7 4h.1m7 4h.1"/>
+        <g class="top-layer">
+          <use href="#side" y="-28" fill="var(--slab)" stroke="var(--wire)"/>
+          <use href="#plate" y="-28" fill="url(#chip)" stroke="var(--wire)"/>
+          <use href="#plate" y="-28" fill="url(#circuit)" opacity=".65"/>
+          <g transform="matrix(1 .55 -1 .55 120 93)">
+            <rect x="-30" y="-30" width="60" height="60" rx="8" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/>
+            <path d="M-18 14-8-14 2 14M-14 4H-2M13-14V14" stroke="var(--surface)" stroke-linejoin="round" stroke-width="4.5"/>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="tile contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <div class="actions">
+        <a class="email" href="mailto:kanavt.15@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3.2"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          <span>kanavt.15@gmail.com</span>
+        </a>
+        <button class="copy" type="button" aria-label="Copy email address" title="Copy email address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="3"/>
+            <path d="M15.5 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7.5a2 2 0 0 0 2 2"/>
+          </svg>
+        </button>
+        <span class="copy-status" role="status"></span>
+      </div>
+    </section>
+
+    <nav class="socials" aria-label="Social profiles">
+      <a class="tile social" href="https://github.com/Kanavt15" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .4A11.9 11.9 0 0 0 8.24 23.6c.6.11.81-.26.81-.58v-2.22c-3.32.73-4.02-1.41-4.02-1.41-.54-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.65-.3-5.44-1.32-5.44-5.9 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.28 1.23a11.36 11.36 0 0 1 5.98 0c2.27-1.55 3.27-1.23 3.27-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.59-2.79 5.59-5.45 5.89.43.37.81 1.1.81 2.22v3.26c0 .32.22.7.82.58A11.9 11.9 0 0 0 12 .4Z"/>
+        </svg>
+        GitHub
+        <svg class="external" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path id="arrow" d="M3.5 12.5l9-9m-7.5 0h7.5V11"/>
+        </svg>
+      </a>
+      <a class="tile social" href="https://linkedin.com/in/kanav-trivedi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+        <svg class="linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8.3h3.2v10.3H4.5ZM6.1 4a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm4 5.3v10.3h3.2v-5.1c0-1.35.26-2.67 1.94-2.67 1.65 0 1.68 1.55 1.68 2.76v5h3.2v-5.65c0-2.77-.6-4.88-3.83-4.88-1.55 0-2.59.85-3.01 1.66h-.05V9.3Z"/>
+        </svg>
+        LinkedIn
+        <svg class="external" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </nav>
+  </main>
+  <script>
+    const toggle = document.querySelector('.theme');
+    function updateButton() {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+    updateButton();
+    toggle.addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme !== 'dark');
+      savedTheme = document.documentElement.dataset.theme;
+      updateButton();
+      try { localStorage.setItem('theme', savedTheme); } catch {}
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!savedTheme) {
+        setTheme(event.matches);
+        updateButton();
+      }
+    });
+
+    const address = document.querySelector('.email span');
+    const statusMessage = document.querySelector('.copy-status');
+    let clearStatus;
+    document.querySelector('.copy').addEventListener('click', async () => {
+      clearTimeout(clearStatus);
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        statusMessage.textContent = 'Email copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        statusMessage.textContent = 'Address selected for manual copying';
+      }
+      clearStatus = setTimeout(() => { statusMessage.textContent = ''; }, 2500);
+    });
+
+    const detail = document.querySelector('#detail');
+    const summary = detail.textContent;
+    const skills = document.querySelectorAll('[data-detail]');
+    for (const skill of skills) {
+      skill.addEventListener('click', () => {
+        const show = skill.getAttribute('aria-pressed') === 'false';
+        for (const sibling of skills) {
+          sibling.setAttribute('aria-pressed', String(show && skill === sibling));
+        }
+        detail.textContent = show ? skill.dataset.detail : summary;
+      });
+    }
+
+    const group = document.querySelector('.database-group');
+    const databases = group.querySelector('button');
+    const panel = document.getElementById('database-panel');
+    let pinned = false;
+    let closeDelay;
+    function showDatabases(open) {
+      clearTimeout(closeDelay);
+      panel.hidden = !open;
+      if (open) {
+        const bounds = group.getBoundingClientRect();
+        const below = window.innerHeight - bounds.bottom;
+        panel.classList.toggle('below', bounds.top < panel.offsetHeight + 8 && below > bounds.top);
+      }
+      databases.setAttribute('aria-expanded', String(open));
+      if (!open) pinned = false;
+    }
+    databases.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showDatabases(true);
+    });
+    // Allow diagonal movement between the trigger and the far side of the panel.
+    group.addEventListener('pointerenter', () => clearTimeout(closeDelay));
+    group.addEventListener('pointerleave', () => {
+      closeDelay = setTimeout(() => {
+        if (!pinned && !group.querySelector(':focus-visible')) showDatabases(false);
+      }, 240);
+    });
+    databases.addEventListener('focus', () => {
+      if (databases.matches(':focus-visible')) showDatabases(true);
+    });
+    databases.addEventListener('click', () => {
+      pinned = !pinned;
+      showDatabases(pinned);
+    });
+    group.addEventListener('focusout', event => {
+      if (!group.contains(event.relatedTarget)) showDatabases(false);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!group.contains(event.target)) showDatabases(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) {
+        if (group.contains(document.activeElement)) databases.focus();
+        showDatabases(false);
+      }
+    });
+
+    const clock = document.querySelector('#local-time');
+    const mumbai = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    function updateClock() {
+      const now = new Date();
+      clock.textContent = mumbai.format(now);
+      clock.dateTime = now.toISOString();
+      setTimeout(updateClock, 60000 - now.getTime() % 60000);
+    }
+    updateClock();
+  </script>
+</body>
+</html>
